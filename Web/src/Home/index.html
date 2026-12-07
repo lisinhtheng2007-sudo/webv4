@@ -1,0 +1,528 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>topupStore - Power up your game</title>
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Noto+Sans+Khmer:wght@400;500;600;700;800&display=swap"
+    />
+    <link rel="stylesheet" href="../shared/home.css" />
+    <link rel="stylesheet" href="../shared/loginUI.css" />
+    <link rel="stylesheet" href="../shared/modalUI.css" />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200"
+    />
+  </head>
+  <body>
+    <!-- ===== HEADER ===== -->
+    <header class="site-header">
+      <div class="container header-content">
+        <a class="brand" href="#">
+          <img
+            src="../asset/topupStore.png"
+            alt="topupStore_logo"
+            width="40px"
+          />
+          <span>topup<span>Store</span></span>
+        </a>
+
+        <nav class="header-actions">
+          <a
+            class="text-link"
+            href="#about"
+            data-en="About us"
+            data-km="អំពីយើង"
+            >About us</a
+          >
+          <button class="icon-button" type="button">◐</button>
+          <button class="language-button" type="button">EN</button>
+          <!-- before login -->
+          <button
+            id="loginBtn"
+            class="login-button"
+            type="button"
+            data-en="Log in"
+            data-km="ចូលគណនី"
+          >
+            Log in
+          </button>
+          <!-- after login -->
+          <div id="profileMenu" class="profile-menu">
+            <button
+              class="profile-trigger"
+              type="button"
+              aria-haspopup="menu"
+              aria-expanded="false"
+              aria-controls="dropdownList"
+            >
+              <span class="avatar" id="userAvatar">U</span>
+              <span id="userNameDisplay">User</span>
+              <span>▾</span>
+            </button>
+
+            <div id="dropdownList" class="dropdown-list" role="menu">
+              <div class="info">
+                <p id="name">Dara</p>
+                <p id="email">dara@example.com</p>
+                <hr />
+              </div>
+              <a
+                class="dropdown-item"
+                href="./my_orders.html"
+                role="menuitem"
+                data-en="My Orders"
+                data-km="ការបញ្ជាទិញរបស់ខ្ញុំ"
+                >My Orders</a
+              >
+              <a
+                class="dropdown-item"
+                href="./admin/dashboard.html"
+                role="menuitem"
+                data-en="Admin Panel"
+                data-km="ផ្ទាំងគ្រប់គ្រង"
+                >Admin Panel</a
+              >
+              <button
+                class="dropdown-item logout"
+                id="logoutButton"
+                type="button"
+                role="menuitem"
+                data-en="Logout"
+                data-km="ចាកចេញ"
+              >
+                Logout
+              </button>
+            </div>
+          </div>
+        </nav>
+      </div>
+    </header>
+
+    <main>
+      <!-- ===== HERO ===== -->
+      <section class="hero">
+        <div class="hero-glow hero-glow-one"></div>
+        <div class="hero-glow hero-glow-two"></div>
+
+        <div class="container hero-inner">
+          <div class="hero-copy">
+            <div class="eyebrow">
+              <span class="dot"></span>
+              <svg width="14" height="14" viewBox="0 0 24 24">
+                <path d="m13 2-9 12h7l-1 8 9-12h-7l1-8Z"></path>
+              </svg>
+              <span
+                data-en="Fast, safe &amp; trusted"
+                data-km="លឿន សុវត្ថិភាព និងគួរឱ្យទុកចិត្ត"
+                >Fast, safe &amp; trusted</span
+              >
+            </div>
+            <h1
+              data-en="Power up your game."
+              data-km="បញ្ចូលថាមពលហ្គេមរបស់អ្នក។"
+            >
+              Power up your game.
+            </h1>
+            <p
+              data-en="Instant game credits at prices made for Cambodian players. No account required."
+              data-km="ក្រេឌីតហ្គេមភ្លាមៗ ក្នុងតម្លៃសមរម្យសម្រាប់អ្នកលេងកម្ពុជា។ មិនចាំបាច់មានគណនីទេ។"
+            >
+              Instant game credits at prices made for Cambodian players. No
+              account required.
+            </p>
+            <a class="primary-cta" href="#games">
+              <span data-en="Choose your game" data-km="ជ្រើសរើសហ្គេមរបស់អ្នក"
+                >Choose your game</span
+              >
+              <svg width="18" height="18" viewBox="0 0 24 24">
+                <path d="M5 12h14M14 7l5 5-5 5"></path>
+              </svg>
+            </a>
+          </div>
+
+          <!-- container that store the 3 small boxes -->
+          <div class="hero-visual">
+            <!-- MLBB -LOGO_small-->
+            <div class="floating-card card-one">
+              <div class="game-logo game-logo-mlbb">
+                <img
+                  alt="Mobile Legends: Bang Bang logo"
+                  src="../asset/mlbb_logo.jpg"
+                />
+              </div>
+              <span>+172</span>
+            </div>
+            <!-- ------- -->
+
+            <!-- Magic chess-LOGO_small-->
+            <div class="floating-card card-two">
+              <div class="game-logo game-logo-mcgg">
+                <img
+                  alt="Magic Chess: Go Go logo"
+                  src="../asset/mcgg_logo.png"
+                />
+              </div>
+              <span>+325</span>
+            </div>
+            <!-- ------- -->
+
+            <!-- PUBG-LOGO_small-->
+            <div class="floating-card card-three">
+              <div class="game-logo game-logo-pubg">
+                <img alt="PUBG Mobile logo" src="../asset/pubg_logo.webp" />
+              </div>
+              <span>+660</span>
+            </div>
+            <!-- ------- -->
+
+            <!-- Lighting-LOGO_in the middle of the small 3 logo-->
+            <div class="visual-center">
+              <svg width="43" height="43" viewBox="0 0 24 24">
+                <path d="m13 2-9 12h7l-1 8 9-12h-7l1-8Z"></path>
+              </svg>
+            </div>
+            <!-- ------- -->
+
+            <!-- the rounded circle background-->
+            <span class="visual-ring ring-one"></span>
+            <span class="visual-ring ring-two"></span>
+            <!-- ------- -->
+          </div>
+          <!-- --------------------------------------------------- -->
+        </div>
+
+        <div class="container trust-row">
+          <div>
+            <svg width="20" height="20" viewBox="0 0 24 24">
+              <path d="m13 2-9 12h7l-1 8 9-12h-7l1-8Z"></path>
+            </svg>
+            <span data-en="Instant delivery" data-km="ដឹកជូនភ្លាមៗ"
+              >Instant delivery</span
+            >
+          </div>
+          <div>
+            <svg width="20" height="20" viewBox="0 0 24 24">
+              <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z"></path>
+              <path d="m9 12 2 2 4-4"></path>
+            </svg>
+            <span data-en="Secure payment" data-km="ការទូទាត់មានសុវត្ថិភាព"
+              >Secure payment</span
+            >
+          </div>
+          <div>
+            <svg width="20" height="20" viewBox="0 0 24 24">
+              <path d="M4 14v-2a8 8 0 0 1 16 0v2"></path>
+              <path
+                d="M18 19c0 1.1-.9 2-2 2h-3M4 14a2 2 0 0 1 2-2h1v6H6a2 2 0 0 1-2-2v-2ZM20 14a2 2 0 0 0-2-2h-1v6h1a2 2 0 0 0 2-2v-2Z"
+              ></path>
+            </svg>
+            <span data-en="Local support" data-km="ជំនួយក្នុងស្រុក"
+              >Local support</span
+            >
+          </div>
+        </div>
+      </section>
+
+      <!-- ===== GAMES ===== -->
+      <section class="games-section" id="games">
+        <div class="container">
+          <div class="section-heading">
+            <span
+              class="section-kicker"
+              data-en="TOP UP"
+              data-km="បញ្ចូលទឹកប្រាក់"
+              >TOP UP</span
+            >
+            <h2 data-en="Choose your game" data-km="ជ្រើសរើសហ្គេមរបស់អ្នក">
+              Choose your game
+            </h2>
+            <p
+              data-en="Select a title to start your top-up."
+              data-km="ជ្រើសរើសហ្គេមមួយ ដើម្បីចាប់ផ្តើមបញ្ចូលទឹកប្រាក់។"
+            >
+              Select a title to start your top-up.
+            </p>
+          </div>
+
+          <div class="game-grid">
+            <a
+              href="../mlbb/indexl.html"
+              class="game-card"
+              style="--game: #5b7cff"
+            >
+              <div class="game-art">
+                <div class="game-logo game-logo-mlbb game-logo-large">
+                  <img
+                    alt="Mobile Legends: Bang Bang logo"
+                    src="../asset/mlbb_logo.jpg"
+                  />
+                </div>
+              </div>
+              <div class="game-card-info">
+                <div>
+                  <span>MLBB</span>
+                  <h3>Mobile Legends: Bang Bang</h3>
+                </div>
+                <span class="card-arrow"
+                  ><svg width="19" height="19" viewBox="0 0 24 24">
+                    <path d="M5 12h14M14 7l5 5-5 5"></path></svg
+                ></span>
+              </div>
+            </a>
+
+            <a
+              href="../mcgg/indexl.html"
+              class="game-card"
+              style="--game: #9965f4"
+            >
+              <div class="game-art">
+                <div class="game-logo game-logo-mcgg game-logo-large">
+                  <img
+                    alt="Magic Chess: Go Go logo"
+                    src="../asset/mcgg_logo.png"
+                  />
+                </div>
+              </div>
+              <div class="game-card-info">
+                <div>
+                  <span>MCGG</span>
+                  <h3>Magic Chess: Go Go</h3>
+                </div>
+                <span class="card-arrow"
+                  ><svg width="19" height="19" viewBox="0 0 24 24">
+                    <path d="M5 12h14M14 7l5 5-5 5"></path></svg
+                ></span>
+              </div>
+            </a>
+
+            <a
+              href="../pubg/index.html"
+              class="game-card"
+              style="--game: #e69a2e"
+            >
+              <div class="game-art">
+                <div class="game-logo game-logo-pubg game-logo-large">
+                  <img alt="PUBG Mobile logo" src="../asset/pubg_logo.webp" />
+                </div>
+              </div>
+              <div class="game-card-info">
+                <div>
+                  <span>PUBG</span>
+                  <h3>PUBG Mobile</h3>
+                </div>
+                <span class="card-arrow"
+                  ><svg width="19" height="19" viewBox="0 0 24 24">
+                    <path d="M5 12h14M14 7l5 5-5 5"></path></svg
+                ></span>
+              </div>
+            </a>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer" id="about">
+      <div class="container footer-content">
+        <div>
+          <a class="brand" href="#">
+            <img
+              src="../asset/topupStore.png"
+              alt="topupStore-logo"
+              width="40px"
+            />
+            <span>topup<span>Store</span></span>
+          </a>
+          <p
+            data-en="Play more. Pay less."
+            data-km="លេងកាន់តែច្រើន ចំណាយកាន់តែតិច។"
+          >
+            Play more. Pay less.
+          </p>
+        </div>
+
+        <div>
+          <h2 data-en="Payment partners" data-km="ដៃគូទូទាត់ប្រាក់">
+            Payment partners
+          </h2>
+          <div class="footer-payments">
+            <img src="../asset/ABA_logo.png" alt="aba-logo" height="28px" />
+            <img src="../asset/KHQR_logo.png" alt="khqr-logo" height="28px" />
+          </div>
+        </div>
+
+        <div>
+          <h2 data-en="Need help?" data-km="ត្រូវការជំនួយ?">Need help?</h2>
+          <div class="support-links">
+            <a
+              href="https://t.me/liisinh"
+              target="_blank"
+              rel="noopener noreferrer"
+              data-en="Telegram"
+              data-km="តេឡេក្រាម"
+              style="text-decoration: none"
+              >Telegram</a
+            >
+            <a
+              href="https://www.facebook.com/share/19txoMoStg/"
+              target="_blank"
+              rel="noopener noreferrer"
+              data-en="Messenger"
+              data-km="កម្មវិធីផ្ញើសារ"
+              >Messenger</a
+            >
+          </div>
+        </div>
+      </div>
+
+      <div
+        class="footer-bottom"
+        data-en="© 2025 topupStore. All rights reserved."
+        data-km="© 2025 topupStore រក្សាសិទ្ធិគ្រប់យ៉ាង។"
+      >
+        © 2025 topupStore. All rights reserved.
+      </div>
+    </footer>
+    <!-- About Us Modal -->
+    <div class="modal-backdrop" id="aboutModal" hidden>
+      <div
+        class="modal-card"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="aboutModalTitle"
+      >
+        <button class="modal-close-icon" id="closeModalIcon" type="button">
+          ✕
+        </button>
+
+        <div class="modal-badge">ϟ</div>
+
+        <h2
+          id="aboutModalTitle"
+          data-en="Top-ups made simple."
+          data-km="ការបញ្ចូលទឹកប្រាក់កាន់តែងាយស្រួល។"
+        >
+          Top-ups made simple.
+        </h2>
+
+        <p
+          data-en="topupStore helps Cambodian gamers buy diamonds and tokens quickly, safely, and at a fair price. We support local payments and are here when you need help."
+          data-km="topupStore ជួយអ្នកលេងហ្គេមនៅកម្ពុជាទិញពេជ្រ និងថូខិនបានយ៉ាងរហ័ស សុវត្ថិភាព និងក្នុងតម្លៃសមរម្យ។ យើងគាំទ្រការទូទាត់ក្នុងស្រុក និងត្រៀមជួយអ្នកនៅពេលត្រូវការ។"
+        >
+          topupStore helps Cambodian gamers buy diamonds and tokens quickly,
+          safely, and at a fair price. We support local payments and are here
+          when you need help.
+        </p>
+
+        <button
+          class="modal-close-btn"
+          id="closeModalBtn"
+          type="button"
+          data-en="Close"
+          data-km="បិទ"
+        >
+          Close
+        </button>
+      </div>
+    </div>
+
+    <!-- Log In Modal -->
+    <div class="modal-overlay" id="loginPopup" hidden>
+      <div
+        class="modal"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="loginModalTitle"
+      >
+        <button class="modal-close" id="closeButton" type="button">✕</button>
+
+        <h2
+          id="loginModalTitle"
+          data-en="Welcome back"
+          data-km="សូមស្វាគមន៍ការត្រឡប់មកវិញ"
+        >
+          Welcome back
+        </h2>
+
+        <p
+          data-en="Log in to view your orders. You can also continue without an account."
+          data-km="ចូលគណនីដើម្បីមើលការបញ្ជាទិញរបស់អ្នក។ អ្នកក៏អាចបន្តដោយមិនចាំបាច់មានគណនីបានដែរ។"
+        >
+          Log in to view your orders. You can also continue without an account.
+        </p>
+
+        <form class="login-modal-form" id="loginForm">
+          <label class="modal-field">
+            <span data-en="Email address" data-km="អាសយដ្ឋានអ៊ីមែល"
+              >Email address</span
+            >
+            <input
+              type="email"
+              id="loginEmail"
+              placeholder="name@example.com"
+              data-en-placeholder="name@example.com"
+              data-km-placeholder="name@example.com"
+              required
+            />
+          </label>
+
+          <label class="modal-field">
+            <span data-en="Password" data-km="ពាក្យសម្ងាត់">Password</span>
+            <div class="password-wrapper">
+              <input
+                type="password"
+                id="loginPassword"
+                placeholder="••••••••"
+                required
+              />
+              <button
+                id="togglePassword"
+                class="toggle-password"
+                type="button"
+                aria-label="Show password"
+              >
+                <span
+                  class="material-symbols-outlined"
+                  id="visibilityOff"
+                  hidden
+                >
+                  visibility_off
+                </span>
+                <span class="material-symbols-outlined" id="visibilityOn">
+                  visibility
+                </span>
+              </button>
+            </div>
+          </label>
+
+          <button
+            id="submitButton"
+            class="login-submit"
+            type="submit"
+            data-en="Log in"
+            data-km="ចូលគណនី"
+          >
+            Log in
+          </button>
+
+          <button
+            class="guest-link"
+            id="guestButton"
+            type="button"
+            data-en="Continue as guest"
+            data-km="បន្តជាភ្ញៀវ"
+          >
+            Continue as guest
+          </button>
+        </form>
+      </div>
+    </div>
+    <script src="../shared/home-game.js"></script>
+    <script src="../shared/page-ui.js"></script>
+    <script>
+      window.initializePageUI();
+    </script>
+  </body>
+</html>

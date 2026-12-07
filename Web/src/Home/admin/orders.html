@@ -1,0 +1,1209 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title data-en="Orders - Admin - topupStore" data-km="ការបញ្ជាទិញ - អ្នកគ្រប់គ្រង - topupStore">Orders - Admin - topupStore</title>
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Noto+Sans+Khmer:wght@400;500;600;700;800&display=swap"
+    />
+    <link rel="stylesheet" href="../../shared/admin/base.css" />
+    <link rel="stylesheet" href="../../shared/admin/layout.css" />
+    <link rel="stylesheet" href="../../shared/admin/data-management.css" />
+    <link rel="stylesheet" href="../../shared/admin/game-management.css" />
+    <link rel="stylesheet" href="../../shared/admin/responsive.css" />
+  </head>
+  <body>
+    <!-- Admin panel: one page per section. The sidebar links between the pages;
+         the current page's link has .active + aria-current="page". -->
+    <div class="admin">
+      <aside class="admin-sidebar">
+        <a class="brand" href="dashboard.html"
+          ><img src="../../asset/topupStore.png" alt="topupStore logo" width="32" height="32" /><span
+            >topup<span>Store</span></span
+          ><em>Admin</em></a
+        >
+        <nav aria-label="Admin navigation">
+          <a href="dashboard.html" data-section="dashboard">
+            <svg
+              width="18"
+              height="18"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.8"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <rect x="3" y="3" width="7" height="9" rx="1.5"></rect>
+              <rect x="14" y="3" width="7" height="5" rx="1.5"></rect>
+              <rect x="14" y="12" width="7" height="9" rx="1.5"></rect>
+              <rect x="3" y="16" width="7" height="5" rx="1.5"></rect></svg
+            ><span data-en="Dashboard" data-km="ផ្ទាំងគ្រប់គ្រង">Dashboard</span></a
+          ><a href="orders.html" data-section="orders" class="active" aria-current="page">
+            <svg
+              width="18"
+              height="18"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.8"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <path d="M6 2h12v20l-3-2-3 2-3-2-3 2V2Z"></path>
+              <path d="M9 7h6M9 11h6M9 15h4"></path></svg
+            ><span data-en="Orders" data-km="ការបញ្ជាទិញ">Orders</span><b>4</b></a
+          ><a href="games.html" data-section="games">
+            <svg
+              width="18"
+              height="18"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.8"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <path
+                d="M7 7h10a5 5 0 0 1 4.8 6.4l-1 3.4a2.5 2.5 0 0 1-4.2 1L14 15h-4l-2.6 2.8a2.5 2.5 0 0 1-4.2-1l-1-3.4A5 5 0 0 1 7 7Z"
+              ></path>
+              <path d="M8 10v3M6.5 11.5h3M15.5 11h.01M17.5 12.5h.01"></path></svg
+            ><span data-en="Games" data-km="ហ្គេម">Games</span></a
+          ><a href="packages.html" data-section="packages">
+            <svg
+              width="18"
+              height="18"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.8"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <path d="M3 12V4a1 1 0 0 1 1-1h8l9 9-9 9-9-9Z"></path>
+              <circle cx="8" cy="8" r="1.5"></circle></svg
+            ><span data-en="Packages &amp; prices" data-km="កញ្ចប់ និងតម្លៃ">Packages &amp; prices</span></a
+          ><a href="users.html" data-section="users">
+            <svg
+              width="18"
+              height="18"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.8"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <circle cx="9" cy="8" r="3.5"></circle>
+              <path
+                d="M2.5 20a6.5 6.5 0 0 1 13 0M16 4.6a3.5 3.5 0 0 1 0 6.8M18 14.2a6.5 6.5 0 0 1 3.5 5.8"
+              ></path></svg
+            ><span data-en="Users" data-km="អ្នកប្រើប្រាស់">Users</span>
+          </a>
+        </nav>
+        <div class="sidebar-foot">
+          <a href="../index.html"
+            ><svg
+              width="18"
+              height="18"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.8"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <path d="M4 10v10h16V10M3 4h18l-1.5 6h-15L3 4Z"></path>
+              <path d="M10 20v-5h4v5"></path></svg
+            ><span data-en="View store" data-km="មើលហាង">View store</span></a
+          >
+
+          <button type="button" id="adminLogout">
+            <svg
+              width="18"
+              height="18"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.8"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <path d="M15 4h3a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-3"></path>
+              <path d="M10 17l-5-5 5-5M5 12h11"></path>
+            </svg>
+            <span data-en="Log out" data-km="ចាកចេញ">Log out</span>
+          </button>
+        </div>
+      </aside>
+      <div class="admin-body">
+        
+        <!-- top bar adimin -->
+      <header class="admin-topbar">
+        <!-- Theme button and profile on the right -->
+        <div class="topbar-right">
+          <button type="button" id="themeToggle" class="icon-button" aria-label="Toggle dark mode">
+            <svg
+              width="18"
+              height="18"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.8"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true">
+              <circle cx="12" cy="12" r="9"></circle>
+              <path d="M12 3a9 9 0 0 1 0 18Z" fill="currentColor"></path>
+            </svg>
+          </button>
+
+          <button type="button" class="language-button" aria-label="Switch language">EN</button>
+
+          <div class="admin-profile">
+            <span class="avatar">S</span>
+            <div class="profile-text">
+              <strong data-en="Store Admin" data-km="អ្នកគ្រប់គ្រងហាង">Store Admin</strong>
+              <small>admin@topupstore.com</small>
+            </div>
+          </div>
+        </div>
+      </header>
+
+        <main class="admin-main">
+          <h1 class="admin-page-title" data-en="Orders" data-km="ការបញ្ជាទិញ">Orders</h1>
+          <!-- ===== ORDERS — Search + status/game filters. Clicking a row opens #modal-order. ===== -->
+          <section class="admin-section" data-section="orders">
+            <div class="admin-stack">
+              <div class="toolbar">
+                <label class="search-field"
+                  ><svg
+                    width="17"
+                    height="17"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.8"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                  >
+                    <circle cx="11" cy="11" r="7"></circle>
+                    <path d="m20 20-4-4"></path></svg
+                  ><input placeholder="Search order #, player ID, customer…" data-en-placeholder="Search order #, player ID, customer…" data-km-placeholder="ស្វែងរកលេខបញ្ជាទិញ, ID អ្នកលេង, អតិថិជន…" /></label
+                ><select aria-label="Status">
+                  <option value="all" selected="" data-en="All statuses" data-km="គ្រប់ស្ថានភាព">All statuses</option>
+                  <option value="pending" data-en="Pending (4)" data-km="កំពុងរង់ចាំ (៤)">Pending (4)</option>
+                  <option value="completed" data-en="Completed (14)" data-km="បានបញ្ចប់ (១៤)">Completed (14)</option></select
+                ><select aria-label="Game">
+                  <option value="all" selected="" data-en="All games" data-km="គ្រប់ហ្គេម">All games</option>
+                  <option value="mlbb">MLBB</option>
+                  <option value="mcgg">MCGG</option>
+                  <option value="pubg">PUBG</option></select
+                ><span class="result-count">18 <span data-en="orders" data-km="ការបញ្ជាទិញ">orders</span></span>
+              </div>
+              <section class="card flush">
+                <div class="table-wrap">
+                  <table class="data-table">
+                    <thead>
+                      <tr>
+                        <th data-en="Order" data-km="ការបញ្ជាទិញ">Order</th>
+                        <th data-en="Customer" data-km="អតិថិជន">Customer</th>
+                        <th data-en="Game" data-km="ហ្គេម">Game</th>
+                        <th data-en="Package" data-km="កញ្ចប់">Package</th>
+                        <th data-en="Player ID" data-km="លេខសម្គាល់អ្នកលេង">Player ID</th>
+                        <th data-en="Payment" data-km="ការទូទាត់">Payment</th>
+                        <th class="num" data-en="Total" data-km="សរុប">Total</th>
+                        <th data-en="Status" data-km="ស្ថានភាព">Status</th>
+                        <th aria-label="Actions"></th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr class="clickable">
+                        <td><strong>#TS690597</strong><small>30 Nov 2026, 14:02</small></td>
+                        <td>Dara Sok<small>dara@example.com</small></td>
+                        <td>
+                          <span class="cell-game"
+                            ><div class="game-logo game-logo-mlbb" style="--game: #5b7cff">
+                              <img alt="Mobile Legends: Bang Bang logo" src="../../asset/mlbb_logo.jpg" />
+                            </div>
+                            MLBB</span>
+                        </td>
+                        <td>172 Diamonds</td>
+                        <td class="mono">58213490 (2011)</td>
+                        <td>ABA Pay</td>
+                        <td class="num">$2.85</td>
+                        <td>
+                          <span class="status-badge status-pending"
+                            ><svg
+                              width="12"
+                              height="12"
+                              viewBox="0 0 24 24"
+                              fill="none"
+                              stroke="currentColor"
+                              stroke-width="1.8"
+                              stroke-linecap="round"
+                              stroke-linejoin="round"
+                              aria-hidden="true"
+                            >
+                              <circle cx="12" cy="12" r="9"></circle>
+                              <path d="M12 7v5l3 2"></path></svg
+                            ><span data-en="Pending" data-km="កំពុងរង់ចាំ">Pending</span></span
+                          >
+                        </td>
+                        <td>
+                          <svg
+                            width="16"
+                            height="16"
+                            viewBox="0 0 24 24"
+                            fill="none"
+                            stroke="currentColor"
+                            stroke-width="1.8"
+                            stroke-linecap="round"
+                            stroke-linejoin="round"
+                            aria-hidden="true"
+                          >
+                            <path d="m9 18 6-6-6-6"></path>
+                          </svg>
+                        </td>
+                      </tr>
+                      <tr class="clickable">
+                        <td><strong>#TS482115</strong><small>30 Nov 2026, 12:02</small></td>
+                        <td>Sophea Chan<small>sophea@example.com</small></td>
+                        <td>
+                          <span class="cell-game"
+                            ><div class="game-logo game-logo-mcgg" style="--game: #9965f4">
+                              <img alt="Magic Chess: Go Go logo" src="../../asset/mcgg_logo.png" />
+                            </div>
+                            MCGG</span
+                          >
+                        </td>
+                        <td>325 Tokens</td>
+                        <td class="mono">77120345 (3302)</td>
+                        <td>ABA Pay</td>
+                        <td class="num">$3.85</td>
+                        <td>
+                          <span class="status-badge status-completed"
+                            ><svg
+                              width="12"
+                              height="12"
+                              viewBox="0 0 24 24"
+                              fill="none"
+                              stroke="currentColor"
+                              stroke-width="1.8"
+                              stroke-linecap="round"
+                              stroke-linejoin="round"
+                              aria-hidden="true"
+                            >
+                              <path d="m5 12 4 4L19 6"></path></svg
+                            ><span data-en="Completed" data-km="បានបញ្ចប់">Completed</span></span
+                          >
+                        </td>
+                        <td>
+                          <svg
+                            width="16"
+                            height="16"
+                            viewBox="0 0 24 24"
+                            fill="none"
+                            stroke="currentColor"
+                            stroke-width="1.8"
+                            stroke-linecap="round"
+                            stroke-linejoin="round"
+                            aria-hidden="true"
+                          >
+                            <path d="m9 18 6-6-6-6"></path>
+                          </svg>
+                        </td>
+                      </tr>
+                      <tr class="clickable">
+                        <td><strong>#TS482117</strong><small>30 Nov 2026, 11:02</small></td>
+                        <td>Dara Sok<small>dara@example.com</small></td>
+                        <td>
+                          <span class="cell-game"
+                            ><div class="game-logo game-logo-mlbb" style="--game: #5b7cff">
+                              <img alt="Mobile Legends: Bang Bang logo" src="../../asset/mlbb_logo.jpg" />
+                            </div>
+                            MLBB</span
+                          >
+                        </td>
+                        <td>172 Diamonds</td>
+                        <td class="mono">58213490 (2011)</td>
+                        <td>ABA Pay</td>
+                        <td class="num">$2.85</td>
+                        <td>
+                          <span class="status-badge status-pending"
+                            ><svg
+                              width="12"
+                              height="12"
+                              viewBox="0 0 24 24"
+                              fill="none"
+                              stroke="currentColor"
+                              stroke-width="1.8"
+                              stroke-linecap="round"
+                              stroke-linejoin="round"
+                              aria-hidden="true"
+                            >
+                              <circle cx="12" cy="12" r="9"></circle>
+                              <path d="M12 7v5l3 2"></path></svg
+                            ><span data-en="Pending" data-km="កំពុងរង់ចាំ">Pending</span></span
+                          >
+                        </td>
+                        <td>
+                          <svg
+                            width="16"
+                            height="16"
+                            viewBox="0 0 24 24"
+                            fill="none"
+                            stroke="currentColor"
+                            stroke-width="1.8"
+                            stroke-linecap="round"
+                            stroke-linejoin="round"
+                            aria-hidden="true"
+                          >
+                            <path d="m9 18 6-6-6-6"></path>
+                          </svg>
+                        </td>
+                      </tr>
+                      <tr class="clickable">
+                        <td><strong>#TS482116</strong><small>30 Nov 2026, 10:02</small></td>
+                        <td><span class="muted" data-en="Guest" data-km="ភ្ញៀវ">Guest</span></td>
+                        <td>
+                          <span class="cell-game"
+                            ><div class="game-logo game-logo-pubg" style="--game: #e69a2e">
+                              <img alt="PUBG Mobile logo" src="../../asset/pubg_logo.webp" />
+                            </div>
+                            PUBG</span
+                          >
+                        </td>
+                        <td>660 UC</td>
+                        <td class="mono">5123987740</td>
+                        <td>KHQR</td>
+                        <td class="num">$8.95</td>
+                        <td>
+                          <span class="status-badge status-pending"
+                            ><svg
+                              width="12"
+                              height="12"
+                              viewBox="0 0 24 24"
+                              fill="none"
+                              stroke="currentColor"
+                              stroke-width="1.8"
+                              stroke-linecap="round"
+                              stroke-linejoin="round"
+                              aria-hidden="true"
+                            >
+                              <circle cx="12" cy="12" r="9"></circle>
+                              <path d="M12 7v5l3 2"></path></svg
+                            ><span data-en="Pending" data-km="កំពុងរង់ចាំ">Pending</span></span
+                          >
+                        </td>
+                        <td>
+                          <svg
+                            width="16"
+                            height="16"
+                            viewBox="0 0 24 24"
+                            fill="none"
+                            stroke="currentColor"
+                            stroke-width="1.8"
+                            stroke-linecap="round"
+                            stroke-linejoin="round"
+                            aria-hidden="true"
+                          >
+                            <path d="m9 18 6-6-6-6"></path>
+                          </svg>
+                        </td>
+                      </tr>
+                      <tr class="clickable">
+                        <td><strong>#TS482114</strong><small>30 Nov 2026, 09:02</small></td>
+                        <td>Vannak Kim<small>vannak@example.com</small></td>
+                        <td>
+                          <span class="cell-game"
+                            ><div class="game-logo game-logo-mlbb" style="--game: #5b7cff">
+                              <img alt="Mobile Legends: Bang Bang logo" src="../../asset/mlbb_logo.jpg" />
+                            </div>
+                            MLBB</span
+                          >
+                        </td>
+                        <td>514 Diamonds</td>
+                        <td class="mono">90123456 (1188)</td>
+                        <td>KHQR</td>
+                        <td class="num">$8.15</td>
+                        <td>
+                          <span class="status-badge status-pending"
+                            ><svg
+                              width="12"
+                              height="12"
+                              viewBox="0 0 24 24"
+                              fill="none"
+                              stroke="currentColor"
+                              stroke-width="1.8"
+                              stroke-linecap="round"
+                              stroke-linejoin="round"
+                              aria-hidden="true"
+                            >
+                              <circle cx="12" cy="12" r="9"></circle>
+                              <path d="M12 7v5l3 2"></path></svg
+                            ><span data-en="Pending" data-km="កំពុងរង់ចាំ">Pending</span></span
+                          >
+                        </td>
+                        <td>
+                          <svg
+                            width="16"
+                            height="16"
+                            viewBox="0 0 24 24"
+                            fill="none"
+                            stroke="currentColor"
+                            stroke-width="1.8"
+                            stroke-linecap="round"
+                            stroke-linejoin="round"
+                            aria-hidden="true"
+                          >
+                            <path d="m9 18 6-6-6-6"></path>
+                          </svg>
+                        </td>
+                      </tr>
+                      <tr class="clickable">
+                        <td><strong>#TS482113</strong><small>29 Nov 2026, 20:17</small></td>
+                        <td>Dara Sok<small>dara@example.com</small></td>
+                        <td>
+                          <span class="cell-game"
+                            ><div class="game-logo game-logo-mlbb" style="--game: #5b7cff">
+                              <img alt="Mobile Legends: Bang Bang logo" src="../../asset/mlbb_logo.jpg" />
+                            </div>
+                            MLBB</span
+                          >
+                        </td>
+                        <td>706 Diamonds</td>
+                        <td class="mono">58213490 (2011)</td>
+                        <td>ABA Pay</td>
+                        <td class="num">$10.99</td>
+                        <td>
+                          <span class="status-badge status-completed"
+                            ><svg
+                              width="12"
+                              height="12"
+                              viewBox="0 0 24 24"
+                              fill="none"
+                              stroke="currentColor"
+                              stroke-width="1.8"
+                              stroke-linecap="round"
+                              stroke-linejoin="round"
+                              aria-hidden="true"
+                            >
+                              <path d="m5 12 4 4L19 6"></path></svg
+                            ><span data-en="Completed" data-km="បានបញ្ចប់">Completed</span></span
+                          >
+                        </td>
+                        <td>
+                          <svg
+                            width="16"
+                            height="16"
+                            viewBox="0 0 24 24"
+                            fill="none"
+                            stroke="currentColor"
+                            stroke-width="1.8"
+                            stroke-linecap="round"
+                            stroke-linejoin="round"
+                            aria-hidden="true"
+                          >
+                            <path d="m9 18 6-6-6-6"></path>
+                          </svg>
+                        </td>
+                      </tr>
+                      <tr class="clickable">
+                        <td><strong>#TS482112</strong><small>29 Nov 2026, 14:17</small></td>
+                        <td><span class="muted" data-en="Guest" data-km="ភ្ញៀវ">Guest</span></td>
+                        <td>
+                          <span class="cell-game"
+                            ><div class="game-logo game-logo-mlbb" style="--game: #5b7cff">
+                              <img alt="Mobile Legends: Bang Bang logo" src="../../asset/mlbb_logo.jpg" />
+                            </div>
+                            MLBB</span
+                          >
+                        </td>
+                        <td>86 Diamonds</td>
+                        <td class="mono">33445566 (4410)</td>
+                        <td>KHQR</td>
+                        <td class="num">$1.49</td>
+                        <td>
+                          <span class="status-badge status-completed"
+                            ><svg
+                              width="12"
+                              height="12"
+                              viewBox="0 0 24 24"
+                              fill="none"
+                              stroke="currentColor"
+                              stroke-width="1.8"
+                              stroke-linecap="round"
+                              stroke-linejoin="round"
+                              aria-hidden="true"
+                            >
+                              <path d="m5 12 4 4L19 6"></path></svg
+                            ><span data-en="Completed" data-km="បានបញ្ចប់">Completed</span></span
+                          >
+                        </td>
+                        <td>
+                          <svg
+                            width="16"
+                            height="16"
+                            viewBox="0 0 24 24"
+                            fill="none"
+                            stroke="currentColor"
+                            stroke-width="1.8"
+                            stroke-linecap="round"
+                            stroke-linejoin="round"
+                            aria-hidden="true"
+                          >
+                            <path d="m9 18 6-6-6-6"></path>
+                          </svg>
+                        </td>
+                      </tr>
+                      <tr class="clickable">
+                        <td><strong>#TS482111</strong><small>28 Nov 2026, 19:34</small></td>
+                        <td>Sophea Chan<small>sophea@example.com</small></td>
+                        <td>
+                          <span class="cell-game"
+                            ><div class="game-logo game-logo-pubg" style="--game: #e69a2e">
+                              <img alt="PUBG Mobile logo" src="../../asset/pubg_logo.webp" />
+                            </div>
+                            PUBG</span
+                          >
+                        </td>
+                        <td>1,800 UC</td>
+                        <td class="mono">5099001122</td>
+                        <td>ABA Pay</td>
+                        <td class="num">$22.95</td>
+                        <td>
+                          <span class="status-badge status-completed"
+                            ><svg
+                              width="12"
+                              height="12"
+                              viewBox="0 0 24 24"
+                              fill="none"
+                              stroke="currentColor"
+                              stroke-width="1.8"
+                              stroke-linecap="round"
+                              stroke-linejoin="round"
+                              aria-hidden="true"
+                            >
+                              <path d="m5 12 4 4L19 6"></path></svg
+                            ><span data-en="Completed" data-km="បានបញ្ចប់">Completed</span></span
+                          >
+                        </td>
+                        <td>
+                          <svg
+                            width="16"
+                            height="16"
+                            viewBox="0 0 24 24"
+                            fill="none"
+                            stroke="currentColor"
+                            stroke-width="1.8"
+                            stroke-linecap="round"
+                            stroke-linejoin="round"
+                            aria-hidden="true"
+                          >
+                            <path d="m9 18 6-6-6-6"></path>
+                          </svg>
+                        </td>
+                      </tr>
+                      <tr class="clickable">
+                        <td><strong>#TS482110</strong><small>28 Nov 2026, 16:34</small></td>
+                        <td>Vannak Kim<small>vannak@example.com</small></td>
+                        <td>
+                          <span class="cell-game"
+                            ><div class="game-logo game-logo-mcgg" style="--game: #9965f4">
+                              <img alt="Magic Chess: Go Go logo" src="../../asset/mcgg_logo.png" />
+                            </div>  
+                            MCGG</span
+                          >
+                        </td>
+                        <td>160 Tokens</td>
+                        <td class="mono">66554433 (2201)</td>
+                        <td>ABA Pay</td>
+                        <td class="num">$1.95</td>
+                        <td>
+                          <span class="status-badge status-completed"
+                            ><svg
+                              width="12"
+                              height="12"
+                              viewBox="0 0 24 24"
+                              fill="none"
+                              stroke="currentColor"
+                              stroke-width="1.8"
+                              stroke-linecap="round"
+                              stroke-linejoin="round"
+                              aria-hidden="true"
+                            >
+                              <path d="m5 12 4 4L19 6"></path></svg
+                            ><span data-en="Completed" data-km="បានបញ្ចប់">Completed</span></span
+                          >
+                        </td>
+                        <td>
+                          <svg
+                            width="16"
+                            height="16"
+                            viewBox="0 0 24 24"
+                            fill="none"
+                            stroke="currentColor"
+                            stroke-width="1.8"
+                            stroke-linecap="round"
+                            stroke-linejoin="round"
+                            aria-hidden="true"
+                          >
+                            <path d="m9 18 6-6-6-6"></path>
+                          </svg>
+                        </td>
+                      </tr>
+                      <tr class="clickable">
+                        <td><strong>#TS482109</strong><small>27 Nov 2026, 21:51</small></td>
+                        <td><span class="muted" data-en="Guest" data-km="ភ្ញៀវ">Guest</span></td>
+                        <td>
+                          <span class="cell-game"
+                            ><div class="game-logo game-logo-mlbb" style="--game: #5b7cff">
+                              <img alt="Mobile Legends: Bang Bang logo" src="../../asset/mlbb_logo.jpg" />
+                            </div>
+                            MLBB</span
+                          >
+                        </td>
+                        <td>257 Diamonds</td>
+                        <td class="mono">12309876 (1011)</td>
+                        <td>ABA Pay</td>
+                        <td class="num">$4.19</td>
+                        <td>
+                          <span class="status-badge status-completed"
+                            ><svg
+                              width="12"
+                              height="12"
+                              viewBox="0 0 24 24"
+                              fill="none"
+                              stroke="currentColor"
+                              stroke-width="1.8"
+                              stroke-linecap="round"
+                              stroke-linejoin="round"
+                              aria-hidden="true"
+                            >
+                              <path d="m5 12 4 4L19 6"></path></svg
+                            ><span data-en="Completed" data-km="បានបញ្ចប់">Completed</span></span
+                          >
+                        </td>
+                        <td>
+                          <svg
+                            width="16"
+                            height="16"
+                            viewBox="0 0 24 24"
+                            fill="none"
+                            stroke="currentColor"
+                            stroke-width="1.8"
+                            stroke-linecap="round"
+                            stroke-linejoin="round"
+                            aria-hidden="true"
+                          >
+                            <path d="m9 18 6-6-6-6"></path>
+                          </svg>
+                        </td>
+                      </tr>
+                      <tr class="clickable">
+                        <td><strong>#TS482108</strong><small>27 Nov 2026, 13:51</small></td>
+                        <td>Dara Sok<small>dara@example.com</small></td>
+                        <td>
+                          <span class="cell-game"
+                            ><div class="game-logo game-logo-pubg" style="--game: #e69a2e">
+                              <img alt="PUBG Mobile logo" src="../../asset/pubg_logo.webp" />
+                            </div>
+                            PUBG</span
+                          >
+                        </td>
+                        <td>325 UC</td>
+                        <td class="mono">5123000111</td>
+                        <td>KHQR</td>
+                        <td class="num">$4.55</td>
+                        <td>
+                          <span class="status-badge status-completed"
+                            ><svg
+                              width="12"
+                              height="12"
+                              viewBox="0 0 24 24"
+                              fill="none"
+                              stroke="currentColor"
+                              stroke-width="1.8"
+                              stroke-linecap="round"
+                              stroke-linejoin="round"
+                              aria-hidden="true"
+                            >
+                              <path d="m5 12 4 4L19 6"></path></svg
+                            ><span data-en="Completed" data-km="បានបញ្ចប់">Completed</span></span
+                          >
+                        </td>
+                        <td>
+                          <svg
+                            width="16"
+                            height="16"
+                            viewBox="0 0 24 24"
+                            fill="none"
+                            stroke="currentColor"
+                            stroke-width="1.8"
+                            stroke-linecap="round"
+                            stroke-linejoin="round"
+                            aria-hidden="true"
+                          >
+                            <path d="m9 18 6-6-6-6"></path>
+                          </svg>
+                        </td>
+                      </tr>
+                      <tr class="clickable">
+                        <td><strong>#TS482107</strong><small>26 Nov 2026, 18:08</small></td>
+                        <td>Sophea Chan<small>sophea@example.com</small></td>
+                        <td>
+                          <span class="cell-game"
+                            ><div class="game-logo game-logo-mlbb" style="--game: #5b7cff">
+                              <img alt="Mobile Legends: Bang Bang logo" src="../../asset/mlbb_logo.jpg" />
+                            </div>
+                            MLBB</span
+                          >
+                        </td>
+                        <td>1,050 Diamonds</td>
+                        <td class="mono">77120345 (3302)</td>
+                        <td>ABA Pay</td>
+                        <td class="num">$16.29</td>
+                        <td>
+                          <span class="status-badge status-completed"
+                            ><svg
+                              width="12"
+                              height="12"
+                              viewBox="0 0 24 24"
+                              fill="none"
+                              stroke="currentColor"
+                              stroke-width="1.8"
+                              stroke-linecap="round"
+                              stroke-linejoin="round"
+                              aria-hidden="true"
+                            >
+                              <path d="m5 12 4 4L19 6"></path></svg
+                            ><span data-en="Completed" data-km="បានបញ្ចប់">Completed</span></span
+                          >
+                        </td>
+                        <td>
+                          <svg
+                            width="16"
+                            height="16"
+                            viewBox="0 0 24 24"
+                            fill="none"
+                            stroke="currentColor"
+                            stroke-width="1.8"
+                            stroke-linecap="round"
+                            stroke-linejoin="round"
+                            aria-hidden="true"
+                          >
+                            <path d="m9 18 6-6-6-6"></path>
+                          </svg>
+                        </td>
+                      </tr>
+                      <tr class="clickable">
+                        <td><strong>#TS482105</strong><small>25 Nov 2026, 22:25</small></td>
+                        <td>Vannak Kim<small>vannak@example.com</small></td>
+                        <td>
+                          <span class="cell-game"
+                            ><div class="game-logo game-logo-mlbb" style="--game: #5b7cff">
+                              <img alt="Mobile Legends: Bang Bang logo" src="../../asset/mlbb_logo.jpg" />
+                            </div>
+                            MLBB</span
+                          >
+                        </td>
+                        <td>344 Diamonds</td>
+                        <td class="mono">90123456 (1188)</td>
+                        <td>ABA Pay</td>
+                        <td class="num">$5.55</td>
+                        <td>
+                          <span class="status-badge status-completed"
+                            ><svg
+                              width="12"
+                              height="12"
+                              viewBox="0 0 24 24"
+                              fill="none"
+                              stroke="currentColor"
+                              stroke-width="1.8"
+                              stroke-linecap="round"
+                              stroke-linejoin="round"
+                              aria-hidden="true"
+                            >
+                              <path d="m5 12 4 4L19 6"></path></svg
+                            ><span data-en="Completed" data-km="បានបញ្ចប់">Completed</span></span
+                          >
+                        </td>
+                        <td>
+                          <svg
+                            width="16"
+                            height="16"
+                            viewBox="0 0 24 24"
+                            fill="none"
+                            stroke="currentColor"
+                            stroke-width="1.8"
+                            stroke-linecap="round"
+                            stroke-linejoin="round"
+                            aria-hidden="true"
+                          >
+                            <path d="m9 18 6-6-6-6"></path>
+                          </svg>
+                        </td>
+                      </tr>
+                      <tr class="clickable">
+                        <td><strong>#TS482106</strong><small>25 Nov 2026, 12:25</small></td>
+                        <td><span class="muted" data-en="Guest" data-km="ភ្ញៀវ">Guest</span></td>
+                        <td>
+                          <span class="cell-game"
+                            ><div class="game-logo game-logo-mcgg" style="--game: #9965f4">
+                              <img alt="Magic Chess: Go Go logo" src="../../asset/mcgg_logo.png" />
+                            </div>
+                            MCGG</span
+                          >
+                        </td>
+                        <td>825 Tokens</td>
+                        <td class="mono">44112233 (5150)</td>
+                        <td>KHQR</td>
+                        <td class="num">$9.39</td>
+                        <td>
+                          <span class="status-badge status-completed"
+                            ><svg
+                              width="12"
+                              height="12"
+                              viewBox="0 0 24 24"
+                              fill="none"
+                              stroke="currentColor"
+                              stroke-width="1.8"
+                              stroke-linecap="round"
+                              stroke-linejoin="round"
+                              aria-hidden="true"
+                            >
+                              <path d="m5 12 4 4L19 6"></path></svg
+                            ><span data-en="Completed" data-km="បានបញ្ចប់">Completed</span></span
+                          >
+                        </td>
+                        <td>
+                          <svg
+                            width="16"
+                            height="16"
+                            viewBox="0 0 24 24"
+                            fill="none"
+                            stroke="currentColor"
+                            stroke-width="1.8"
+                            stroke-linecap="round"
+                            stroke-linejoin="round"
+                            aria-hidden="true"
+                          >
+                            <path d="m9 18 6-6-6-6"></path>
+                          </svg>
+                        </td>
+                      </tr>
+                      <tr class="clickable">
+                        <td><strong>#TS482103</strong><small>24 Nov 2026, 17:42</small></td>
+                        <td><span class="muted" data-en="Guest" data-km="ភ្ញៀវ">Guest</span></td>
+                        <td>
+                          <span class="cell-game"
+                            ><div class="game-logo game-logo-pubg" style="--game: #e69a2e">
+                              <img alt="PUBG Mobile logo" src="../../asset/pubg_logo.webp" />
+                            </div>
+                            PUBG</span
+                          >
+                        </td>
+                        <td>3,850 UC</td>
+                        <td class="mono">5188776655</td>
+                        <td>ABA Pay</td>
+                        <td class="num">$45.99</td>
+                        <td>
+                          <span class="status-badge status-completed"
+                            ><svg
+                              width="12"
+                              height="12"
+                              viewBox="0 0 24 24"
+                              fill="none"
+                              stroke="currentColor"
+                              stroke-width="1.8"
+                              stroke-linecap="round"
+                              stroke-linejoin="round"
+                              aria-hidden="true"
+                            >
+                              <path d="m5 12 4 4L19 6"></path></svg
+                            ><span data-en="Completed" data-km="បានបញ្ចប់">Completed</span></span
+                          >
+                        </td>
+                        <td>
+                          <svg
+                            width="16"
+                            height="16"
+                            viewBox="0 0 24 24"
+                            fill="none"
+                            stroke="currentColor"
+                            stroke-width="1.8"
+                            stroke-linecap="round"
+                            stroke-linejoin="round"
+                            aria-hidden="true"
+                          >
+                            <path d="m9 18 6-6-6-6"></path>
+                          </svg>
+                        </td>
+                      </tr>
+                      <tr class="clickable">
+                        <td><strong>#TS482104</strong><small>24 Nov 2026, 10:42</small></td>
+                        <td>Dara Sok<small>dara@example.com</small></td>
+                        <td>
+                          <span class="cell-game"
+                            ><div class="game-logo game-logo-mcgg" style="--game: #9965f4">
+                              <img alt="Magic Chess: Go Go logo" src="../../asset/mcgg_logo.png" />
+                            </div>
+                            MCGG</span
+                          >
+                        </td>
+                        <td>80 Tokens</td>
+                        <td class="mono">58213490 (2011)</td>
+                        <td>ABA Pay</td>
+                        <td class="num">$0.99</td>
+                        <td>
+                          <span class="status-badge status-completed"
+                            ><svg
+                              width="12"
+                              height="12"
+                              viewBox="0 0 24 24"
+                              fill="none"
+                              stroke="currentColor"
+                              stroke-width="1.8"
+                              stroke-linecap="round"
+                              stroke-linejoin="round"
+                              aria-hidden="true"
+                            >
+                              <path d="m5 12 4 4L19 6"></path></svg
+                            ><span data-en="Completed" data-km="បានបញ្ចប់">Completed</span></span
+                          >
+                        </td>
+                        <td>
+                          <svg
+                            width="16"
+                            height="16"
+                            viewBox="0 0 24 24"
+                            fill="none"
+                            stroke="currentColor"
+                            stroke-width="1.8"
+                            stroke-linecap="round"
+                            stroke-linejoin="round"
+                            aria-hidden="true"
+                          >
+                            <path d="m9 18 6-6-6-6"></path>
+                          </svg>
+                        </td>
+                      </tr>
+                      <tr class="clickable">
+                        <td><strong>#TS482102</strong><small>21 Nov 2026, 15:33</small></td>
+                        <td>Sophea Chan<small>sophea@example.com</small></td>
+                        <td>
+                          <span class="cell-game"
+                            ><div class="game-logo game-logo-mlbb" style="--game: #5b7cff">
+                              <img alt="Mobile Legends: Bang Bang logo" src="../../asset/mlbb_logo.jpg" />
+                            </div>
+                            MLBB</span
+                          >
+                        </td>
+                        <td>2,195 Diamonds</td>
+                        <td class="mono">77120345 (3302)</td>
+                        <td>KHQR</td>
+                        <td class="num">$33.50</td>
+                        <td>
+                          <span class="status-badge status-completed"
+                            ><svg
+                              width="12"
+                              height="12"
+                              viewBox="0 0 24 24"
+                              fill="none"
+                              stroke="currentColor"
+                              stroke-width="1.8"
+                              stroke-linecap="round"
+                              stroke-linejoin="round"
+                              aria-hidden="true"
+                            >
+                              <path d="m5 12 4 4L19 6"></path></svg
+                            ><span data-en="Completed" data-km="បានបញ្ចប់">Completed</span></span
+                          >
+                        </td>
+                        <td>
+                          <svg
+                            width="16"
+                            height="16"
+                            viewBox="0 0 24 24"
+                            fill="none"
+                            stroke="currentColor"
+                            stroke-width="1.8"
+                            stroke-linecap="round"
+                            stroke-linejoin="round"
+                            aria-hidden="true"
+                          >
+                            <path d="m9 18 6-6-6-6"></path>
+                          </svg>
+                        </td>
+                      </tr>
+                      <tr class="clickable">
+                        <td><strong>#TS482101</strong><small>16 Nov 2026, 19:58</small></td>
+                        <td>Dara Sok<small>dara@example.com</small></td>
+                        <td>
+                          <span class="cell-game"
+                            ><div class="game-logo game-logo-mlbb" style="--game: #5b7cff">
+                              <img alt="Mobile Legends: Bang Bang logo" src="../../asset/mlbb_logo.jpg" />
+                            </div>
+                            MLBB</span
+                          >
+                        </td>
+                        <td>172 Diamonds</td>
+                        <td class="mono">58213490 (2011)</td>
+                        <td>ABA Pay</td>
+                        <td class="num">$2.85</td>
+                        <td>
+                          <span class="status-badge status-completed"
+                            ><svg
+                              width="12"
+                              height="12"
+                              viewBox="0 0 24 24"
+                              fill="none"
+                              stroke="currentColor"
+                              stroke-width="1.8"
+                              stroke-linecap="round"
+                              stroke-linejoin="round"
+                              aria-hidden="true"
+                            >
+                              <path d="m5 12 4 4L19 6"></path></svg
+                            ><span data-en="Completed" data-km="បានបញ្ចប់">Completed</span></span
+                          >
+                        </td>
+                        <td>
+                          <svg
+                            width="16"
+                            height="16"
+                            viewBox="0 0 24 24"
+                            fill="none"
+                            stroke="currentColor"
+                            stroke-width="1.8"
+                            stroke-linecap="round"
+                            stroke-linejoin="round"
+                            aria-hidden="true"
+                          >
+                            <path d="m9 18 6-6-6-6"></path>
+                          </svg>
+                        </td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+              </section>
+            </div>
+          </section>
+        </main>
+      </div>
+    </div>
+
+    <!-- ============ POPUPS (hidden by default; remove the hidden attribute to show) ============ -->
+
+    <!-- Order details: change status (Pending / Completed), internal note, Mark completed, Save changes -->
+    <div class="modal-backdrop" id="modal-order" hidden>
+      <div class="modal-card modal-wide" role="dialog" aria-modal="true">
+        <button class="modal-close" aria-label="Close">
+          <svg
+            width="20"
+            height="20"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.8"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <path d="M6 6l12 12M18 6 6 18"></path>
+          </svg>
+        </button>
+        <div class="order-modal-head">
+          <div class="game-logo game-logo-mcgg" style="--game: #9965f4">
+            <img alt="Magic Chess: Go Go logo" src="../../asset/mcgg_logo.png" />
+          </div>
+          <div>
+            <span class="muted" data-en="Order" data-km="ការបញ្ជាទិញ">Order</span>
+            <h2>#TS482115</h2>
+          </div>
+          <span class="status-badge status-completed"
+            ><svg
+              width="12"
+              height="12"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.8"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <path d="m5 12 4 4L19 6"></path></svg
+            ><span data-en="Completed" data-km="បានបញ្ចប់">Completed</span></span
+          >
+        </div>
+        <dl class="detail-grid">
+          <div>
+            <dt data-en="Customer" data-km="អតិថិជន">Customer</dt>
+            <dd>Sophea Chan · sophea@example.com</dd>
+          </div>
+          <div>
+            <dt data-en="Game" data-km="ហ្គេម">Game</dt>
+            <dd>Magic Chess: Go Go</dd>
+          </div>
+          <div>
+            <dt data-en="Package" data-km="កញ្ចប់">Package</dt>
+            <dd>325 Tokens + 32 bonus</dd>
+          </div>
+          <div>
+            <dt data-en="Player ID" data-km="លេខសម្គាល់អ្នកលេង">Player ID</dt>
+            <dd class="mono">77120345 (3302)</dd>
+          </div>
+          <div>
+            <dt data-en="Payment" data-km="ការទូទាត់">Payment</dt>
+            <dd>ABA Pay</dd>
+          </div>
+          <div>
+            <dt data-en="Total" data-km="សរុប">Total</dt>
+            <dd><strong>$3.85</strong></dd>
+          </div>
+          <div>
+            <dt data-en="Placed" data-km="ថ្ងៃបញ្ជាទិញ">Placed</dt>
+            <dd>30 Nov 2026, 12:02</dd>
+          </div>
+          <div>
+            <dt data-en="Last updated" data-km="កែប្រែចុងក្រោយ">Last updated</dt>
+            <dd>30 Nov 2026, 12:02</dd>
+          </div>
+        </dl>
+        <div class="form-grid">
+          <label
+            ><span data-en="Status" data-km="ស្ថានភាព">Status</span
+            ><select>
+              <option value="pending" data-en="Pending" data-km="កំពុងរង់ចាំ">Pending</option>
+              <option value="completed" selected="" data-en="Completed" data-km="បានបញ្ចប់">Completed</option>
+            </select></label
+          ><label class="span-2"
+            ><span data-en="Internal note" data-km="កំណត់ចំណាំផ្ទៃក្នុង">Internal note</span
+            ><textarea rows="3" placeholder="e.g. Payment confirmed via ABA, delivered manually" data-en-placeholder="e.g. Payment confirmed via ABA, delivered manually" data-km-placeholder="ឧ. ផ្ទៀងផ្ទាត់ការទូទាត់តាម ABA រួចរាល់ ផ្ញើជូនដោយផ្ទាល់"></textarea>
+          </label>
+        </div>
+        <div class="modal-actions">
+          <span class="spacer"></span><button class="primary-button" disabled="" data-en="Save changes" data-km="រក្សាទុកការផ្លាស់ប្តូរ">Save changes</button>
+        </div>
+      </div>
+    </div>
+    <script src="../../shared/page-ui.js"></script>
+    <script src="../../shared/order.js"></script>
+    <script>
+      window.initializePageUI();
+    </script>
+  </body>
+</html>

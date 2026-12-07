@@ -1,0 +1,247 @@
+/* Tables */
+.table-wrap {
+  overflow-x: auto;
+}
+.data-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+}
+.data-table th {
+  padding: 11px 14px;
+  color: var(--muted);
+  border-bottom: 1px solid var(--border);
+  background: var(--surface-soft);
+  font-size: 11px;
+  font-weight: 700;
+  text-align: left;
+  white-space: nowrap;
+}
+.card:not(.flush) .data-table th {
+  background: transparent;
+  padding-inline: 8px;
+}
+.card:not(.flush) .data-table td {
+  padding-inline: 8px;
+}
+.data-table td {
+  padding: 12px 14px;
+  border-bottom: 1px solid var(--border);
+  vertical-align: middle;
+}
+.data-table tbody tr:last-child td {
+  border-bottom: 0;
+}
+.data-table td small {
+  display: block;
+  margin-top: 2px;
+  color: var(--muted);
+  font-size: 11px;
+}
+.data-table .num {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+.data-table .center {
+  text-align: center;
+}
+.data-table tr.clickable {
+  cursor: pointer;
+}
+.data-table tr.clickable:hover td {
+  background: var(--surface-soft);
+}
+.data-table tr.inactive td {
+  opacity: 0.55;
+}
+.data-table tr.inactive td:last-child {
+  opacity: 1;
+}
+.data-table td > svg {
+  color: var(--muted);
+}
+.mono {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 12px;
+}
+.muted {
+  color: var(--muted);
+}
+.block {
+  display: block;
+  margin-top: 6px;
+}
+.table-empty {
+  padding: 40px 20px;
+  color: var(--muted);
+  text-align: center;
+  font-size: 13px;
+}
+.cell-game {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 700;
+}
+.cell-game .game-logo {
+  width: 26px;
+  height: 26px;
+  border-radius: 7px;
+  box-shadow: none;
+}
+.cell-user {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 700;
+}
+.cell-user .avatar {
+  width: 32px;
+  height: 32px;
+}
+.you {
+  margin-left: 4px;
+  padding: 1px 6px;
+  color: var(--primary);
+  border-radius: 5px;
+  background: var(--primary-soft);
+  font-size: 10px;
+  font-style: normal;
+}
+.pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 9px 4px 7px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 700;
+}
+.pill.active {
+  color: var(--st-completed-fg);
+  background: var(--st-completed-bg);
+}
+.pill.suspended {
+  color: var(--st-failed-fg);
+  background: var(--st-failed-bg);
+}
+.row-actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 10px;
+  white-space: nowrap;
+}
+
+/* Package editor */
+.edit-table input[type="text"],
+.edit-table input:not([type]),
+.edit-table input[inputmode] {
+  width: 110px;
+  height: 36px;
+  padding: 0 10px;
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--background);
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+}
+.edit-table input:focus {
+  outline: none;
+  border-color: var(--primary);
+  background: var(--surface);
+}
+.edit-table input[type="checkbox"] {
+  width: 17px;
+  height: 17px;
+  accent-color: var(--primary);
+}
+.price-input {
+  display: inline-flex;
+  align-items: center;
+  position: relative;
+}
+.price-input span {
+  position: absolute;
+  left: 10px;
+  color: var(--muted);
+  font-size: 13px;
+}
+.price-input input {
+  padding-left: 22px !important;
+}
+.save-bar {
+  position: sticky;
+  bottom: 0;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 14px 20px;
+  color: var(--muted);
+  border-top: 1px solid var(--border);
+  background: var(--surface);
+  font-size: 12px;
+  font-weight: 600;
+}
+.save-bar.visible {
+  color: var(--text);
+  background: color-mix(in srgb, var(--primary-soft), var(--surface) 40%);
+}
+.save-bar .form-error {
+  margin: 0;
+  font-size: 12px;
+}
+
+.game-tabs {
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+}
+.game-tabs button {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  flex: 0 0 auto;
+  padding: 7px 14px 7px 7px;
+  color: var(--muted);
+  border: 1px solid var(--border);
+  border-radius: 13px;
+  background: var(--surface);
+  font-size: 13px;
+  font-weight: 700;
+}
+.game-tabs .game-logo {
+  width: 30px;
+  height: 30px;
+  border-radius: 8px;
+  box-shadow: none;
+}
+.game-tabs small {
+  padding: 1px 7px;
+  border-radius: 999px;
+  background: var(--surface-soft);
+  font-size: 10px;
+}
+.game-tabs button.active {
+  color: var(--text);
+  border-color: var(--game);
+  box-shadow: inset 0 0 0 1px var(--game);
+}
+
+.role-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 9px 4px 7px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--muted);
+  background: var(--surface-soft);
+}
+.role-badge.role-admin {
+  color: var(--primary);
+  background: var(--primary-soft);
+}
+

@@ -1,0 +1,150 @@
+.modal-overlay,
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 30;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  background: rgba(16, 17, 22, 0.55);
+}
+
+.modal-overlay {
+  display: none;
+}
+
+.modal-overlay.show {
+  display: flex;
+}
+
+.modal-backdrop[hidden] {
+  display: none;
+}
+
+.modal-backdrop:not([hidden]) {
+  display: flex;
+}
+
+.modal,
+.modal-card {
+  width: min(100%, 480px);
+  max-height: 90vh;
+  overflow: auto;
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  background: var(--surface);
+  color: var(--text);
+  box-shadow: 0 24px 70px rgba(16, 17, 22, 0.2);
+}
+
+.modal-card {
+  position: relative;
+  position: relative;
+  padding: 34px;
+}
+
+.modal-card p,
+.modal p {
+  color: var(--muted);
+  font-size: 13.5px;
+  line-height: 1.65;
+}
+
+.modal h2,
+.modal-card h2 {
+  font-size: 24px;
+  font-weight: 800;
+  letter-spacing: -0.6px;
+}
+
+.modal-field {
+  font-size: 12px;
+}
+
+.modal-field > span {
+  font-size: 12px;
+}
+
+.modal-field input {
+  font-size: 13px;
+}
+
+.modal .login-submit,
+.modal .guest-link {
+  font-size: 12px;
+}
+
+.modal-close-icon,
+.modal-close-btn {
+  border: 0;
+  border-radius: 10px;
+  background: var(--surface-soft);
+  color: var(--text);
+}
+
+.modal-close-icon {
+  position: absolute;
+  top: 20px;
+  right: 20px;
+  display: grid;
+  width: 34px;
+  height: 34px;
+  place-items: center;
+  border-radius: 10px;
+  background: var(--surface-soft);
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.modal-close-icon:hover {
+  color: var(--text);
+}
+
+.modal-close-btn {
+  width: 100%;
+  height: 46px;
+  border-radius: 12px;
+  background: var(--primary);
+  color: #fff;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.modal-close-btn:hover {
+  background: var(--primary-dark);
+}
+
+.modal-field {
+  display: grid;
+  gap: 7px;
+  margin: 15px 0;
+  color: var(--muted);
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.modal-field input,
+.modal input {
+  min-width: 0;
+  height: 44px;
+  padding: 0 12px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--background);
+  color: var(--text);
+}
+
+.guest-link-btn {
+  margin-left: 12px;
+  border: 0;
+  background: transparent;
+  color: var(--muted);
+}
+
+
+@media (max-width: 600px) {
+  .modal-card {
+    padding: 28px 22px;
+  }
+}

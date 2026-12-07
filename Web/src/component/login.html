@@ -1,0 +1,55 @@
+    <!-- Log In Modal -->
+    <div class="modal-backdrop" id="loginModal" hidden>
+      <div class="modal-card" role="dialog">
+        <button class="modal-close-icon" id="closeLoginIcon" type="button">
+          ✕
+        </button>
+
+        <h2 id="loginModalTitle" data-i18n="loginTitle">Welcome back</h2>
+
+        <p data-i18n="loginDesc">
+          Log in to view your orders. You can also continue without an account.
+        </p>
+
+        <form class="login-modal-form" id="loginForm">
+          <label class="modal-field">
+            <span data-i18n="emailLabel">Email address</span>
+            <input
+              type="email"
+              id="loginEmail"
+              placeholder="name@example.com"
+              data-i18n-placeholder="emailPlaceholder"
+              required
+            />
+          </label>
+
+          <label class="modal-field">
+            <span data-i18n="passwordLabel">Password</span>
+            <div class="password-wrapper">
+              <input
+                type="password"
+                id="loginPassword"
+                placeholder="••••••••"
+                required
+              />
+              <button id="togglePassword" class="toggle-password">
+                <span class="material-symbols-outlined" id="visibilityOff" hidden>
+                  visibility_off
+                </span>
+                <span class="material-symbols-outlined" id="visibilityOn">
+                  visibility
+                </span>
+              </button>
+            </div>
+          </label>
+
+          <button class="modal-close-btn" type="submit" data-i18n="login">
+            Log in
+          </button>
+
+          <button class="guest-link-btn" id="continueGuestBtn" type="button" data-i18n="continueGuest">
+            Continue as guest
+          </button>
+        </form>
+      </div>
+    </div>

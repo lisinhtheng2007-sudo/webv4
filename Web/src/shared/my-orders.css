@@ -1,0 +1,371 @@
+/* Order history page-specific styles. */
+
+:root {
+  --primary-soft: #eeeefe;
+  --pending-text: #9a5b00;
+  --pending-bg: #fff4dc;
+  --completed-text: #1d7a50;
+  --completed-bg: #e2f5ec;
+}
+
+body.dark {
+  --primary-soft: #282541;
+  --pending-text: #f3c063;
+  --pending-bg: #3a2c12;
+  --completed-text: #6fd3a3;
+  --completed-bg: #15332a;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+.orders-page {
+  min-height: 62vh;
+  padding: 36px 0 100px;
+}
+
+.orders-page > .container {
+  width: min(1180px, calc(100% - 40px));
+  max-width: none;
+  padding-inline: 0;
+}
+
+/* ----- Back link ----- */
+.back-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 22px;
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 700;
+  text-decoration: none;
+  transition: color 0.2s, transform 0.2s;
+}
+
+.back-link:hover {
+  color: var(--primary);
+  transform: translateX(-3px);
+}
+
+/* ----- Heading + stats ----- */
+.orders-head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 20px;
+  margin-bottom: 22px;
+}
+
+.orders-head h1 {
+  max-width: none;
+  margin: 0;
+  font-size: 30px;
+  line-height: 1.2;
+  letter-spacing: -1.2px;
+}
+
+.orders-head p {
+  margin: 6px 0 0;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.orders-stats {
+  display: flex;
+  gap: 10px;
+}
+
+.orders-stats > div {
+  min-width: 120px;
+  display: grid;
+  gap: 2px;
+  padding: 12px 16px;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  background: var(--surface);
+}
+
+.orders-stats span {
+  color: var(--muted);
+  font-size: 10px;
+  font-weight: 700;
+}
+
+.orders-stats strong {
+  font-size: 19px;
+  letter-spacing: -0.4px;
+}
+
+/* ----- Tabs ----- */
+.filter-tabs {
+  display: flex;
+  gap: 6px;
+  margin-bottom: 16px;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.filter-tabs button {
+  display: flex;
+  flex: 0 0 auto;
+  align-items: center;
+  gap: 7px;
+  padding: 8px 12px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 700;
+  transition: border-color 0.2s, color 0.2s;
+}
+
+.filter-tabs button:hover {
+  border-color: var(--primary);
+  color: var(--primary);
+}
+
+.filter-tabs button b {
+  min-width: 20px;
+  padding: 1px 6px;
+  border-radius: 999px;
+  background: var(--surface-soft);
+  font-size: 10px;
+  text-align: center;
+}
+
+.filter-tabs button.active {
+  border-color: var(--primary);
+  background: var(--primary);
+  color: #fff;
+}
+
+.filter-tabs button.active b {
+  background: #fff;
+  color: var(--primary);
+}
+
+/* ----- Order cards ----- */
+.order-list {
+  display: grid;
+  gap: 10px;
+}
+
+.order-card {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: 18px;
+  padding: 18px 20px;
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  background: var(--surface);
+}
+
+.order-card .game-logo {
+  width: 54px;
+  height: 54px;
+  border-radius: 14px;
+}
+
+.order-card .game-logo img {
+  object-fit: cover;
+}
+
+.order-card .game-logo-pubg img {
+  padding: 5%;
+  background: #fff;
+  object-fit: contain;
+}
+
+.order-main {
+  min-width: 0;
+}
+
+.order-title {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+
+.order-title > strong {
+  font-size: 16px;
+}
+
+.order-title small {
+  color: #299866;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.order-game {
+  display: block;
+  margin-top: 2px;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.order-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 22px;
+  margin: 11px 0 0;
+}
+
+.order-meta dt {
+  color: var(--muted);
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.6px;
+  text-transform: uppercase;
+}
+
+.order-meta dd {
+  margin: 1px 0 0;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.order-side {
+  display: grid;
+  justify-items: end;
+  gap: 10px;
+}
+
+.order-side > strong {
+  font-size: 19px;
+  letter-spacing: -0.4px;
+}
+
+.ghost-button {
+  padding: 7px 12px;
+  border: 1px solid color-mix(in srgb, var(--primary), transparent 60%);
+  border-radius: 9px;
+  color: var(--primary);
+  font-size: 11px;
+  font-weight: 700;
+  text-decoration: none;
+  transition: background 0.2s, color 0.2s;
+}
+
+.ghost-button:hover {
+  background: var(--primary);
+  color: #fff;
+}
+
+/* ----- Status badges (Pending / Completed) ----- */
+.status-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 9px 4px 7px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.status-pending {
+  background: var(--pending-bg);
+  color: var(--pending-text);
+}
+
+.status-completed {
+  background: var(--completed-bg);
+  color: var(--completed-text);
+}
+
+/* ----- Empty / signed-out state ----- */
+.empty-state {
+  max-width: 420px;
+  display: grid;
+  justify-items: center;
+  margin: 40px auto;
+  padding: 40px 30px;
+  border: 1px solid var(--border);
+  border-radius: 22px;
+  background: var(--surface);
+  text-align: center;
+}
+
+.empty-icon {
+  width: 55px;
+  height: 55px;
+  display: grid;
+  place-items: center;
+  margin-bottom: 20px;
+  border-radius: 16px;
+  background: var(--primary);
+  color: #fff;
+}
+
+.empty-state h2 {
+  margin: 0;
+  font-size: 21px;
+  font-weight: 800;
+  letter-spacing: -0.5px;
+}
+
+.empty-state p {
+  margin: 6px 0 0;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.empty-state .primary-cta {
+  height: 50px;
+  margin-top: 22px;
+  gap: 30px;
+  border: 0;
+  font-size: 13px;
+}
+
+/* ----- Khmer ----- */
+body.khmer .orders-head h1 {
+  letter-spacing: 0;
+}
+
+/* ----- Phones ----- */
+@media (max-width: 700px) {
+  .orders-page > .container {
+    width: min(100% - 28px, 600px);
+  }
+
+  .orders-head {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .orders-head h1 {
+    font-size: 25px;
+  }
+
+  .orders-stats > div {
+    flex: 1;
+    min-width: 0;
+  }
+
+  .order-card {
+    grid-template-columns: auto 1fr;
+    gap: 12px 14px;
+    padding: 16px;
+  }
+
+  .order-card .game-logo {
+    width: 44px;
+    height: 44px;
+    align-self: start;
+  }
+
+  .order-side {
+    grid-column: 1 / -1;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-top: 12px;
+    border-top: 1px solid var(--border);
+  }
+}

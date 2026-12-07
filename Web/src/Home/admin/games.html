@@ -1,0 +1,514 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Games - Admin - topupStore</title>
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Noto+Sans+Khmer:wght@400;500;600;700;800&display=swap"
+    />
+    <link rel="stylesheet" href="../../shared/admin/base.css" />
+    <link rel="stylesheet" href="../../shared/admin/layout.css" />
+    <link rel="stylesheet" href="../../shared/admin/game-management.css" />
+    <link rel="stylesheet" href="../../shared/admin/responsive.css" />
+  </head>
+  <body>
+    <!-- Admin panel: one page per section. The sidebar links between the pages;
+         the current page's link has .active + aria-current="page". -->
+    <div class="admin">
+      <aside class="admin-sidebar">
+        <a class="brand" href="../index.html"
+          ><img src="../../asset/topupStore.png" alt="topupStore logo" width="32" height="32" /><span
+            >topup<span>Store</span></span
+          ><em>Admin</em></a
+        >
+        <nav aria-label="Admin navigation">
+          <a href="dashboard.html" data-section="dashboard">
+            <svg
+              width="18"
+              height="18"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.8"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <rect x="3" y="3" width="7" height="9" rx="1.5"></rect>
+              <rect x="14" y="3" width="7" height="5" rx="1.5"></rect>
+              <rect x="14" y="12" width="7" height="9" rx="1.5"></rect>
+              <rect x="3" y="16" width="7" height="5" rx="1.5"></rect></svg
+            ><span data-en="Dashboard" data-km="ផ្ទាំងគ្រប់គ្រង">Dashboard</span></a
+          ><a href="orders.html" data-section="orders">
+            <svg
+              width="18"
+              height="18"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.8"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <path d="M6 2h12v20l-3-2-3 2-3-2-3 2V2Z"></path>
+              <path d="M9 7h6M9 11h6M9 15h4"></path></svg
+            ><span data-en="Orders" data-km="ការបញ្ជាទិញ">Orders</span><b>4</b></a
+          ><a href="games.html" data-section="games" class="active" aria-current="page">
+            <svg
+              width="18"
+              height="18"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.8"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <path
+                d="M7 7h10a5 5 0 0 1 4.8 6.4l-1 3.4a2.5 2.5 0 0 1-4.2 1L14 15h-4l-2.6 2.8a2.5 2.5 0 0 1-4.2-1l-1-3.4A5 5 0 0 1 7 7Z"
+              ></path>
+              <path d="M8 10v3M6.5 11.5h3M15.5 11h.01M17.5 12.5h.01"></path></svg
+            ><span data-en="Games" data-km="ហ្គេម">Games</span></a
+          ><a href="packages.html" data-section="packages">
+            <svg
+              width="18"
+              height="18"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.8"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <path d="M3 12V4a1 1 0 0 1 1-1h8l9 9-9 9-9-9Z"></path>
+              <circle cx="8" cy="8" r="1.5"></circle></svg
+            ><span data-en="Packages &amp; prices" data-km="កញ្ចប់ និងតម្លៃ">Packages &amp; prices</span></a
+          ><a href="users.html" data-section="users">
+            <svg
+              width="18"
+              height="18"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.8"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <circle cx="9" cy="8" r="3.5"></circle>
+              <path
+                d="M2.5 20a6.5 6.5 0 0 1 13 0M16 4.6a3.5 3.5 0 0 1 0 6.8M18 14.2a6.5 6.5 0 0 1 3.5 5.8"
+              ></path></svg
+            ><span data-en="Users" data-km="អ្នកប្រើប្រាស់">Users</span>
+          </a>
+        </nav>
+        <div class="sidebar-foot">
+          <a href="../index.html"
+            ><svg
+              width="18"
+              height="18"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.8"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <path d="M4 10v10h16V10M3 4h18l-1.5 6h-15L3 4Z"></path>
+              <path d="M10 20v-5h4v5"></path></svg
+            ><span data-en="View store" data-km="មើលហាង">View store</span></a
+          >
+
+          <button type="button" id="adminLogout">
+            <svg
+              width="18"
+              height="18"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.8"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <path d="M15 4h3a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-3"></path>
+              <path d="M10 17l-5-5 5-5M5 12h11"></path>
+            </svg>
+            <span data-en="Log out" data-km="ចាកចេញ">Log out</span>
+          </button>
+        </div>
+      </aside>
+      <div class="admin-body">
+        
+        <!-- top bar adimin -->
+      <header class="admin-topbar">
+        <!-- Theme button and profile on the right -->
+        <div class="topbar-right">
+          <button type="button" id="themeToggle" class="icon-button" aria-label="Toggle dark mode">
+            <svg
+              width="18"
+              height="18"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.8"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true">
+              <circle cx="12" cy="12" r="9"></circle>
+              <path d="M12 3a9 9 0 0 1 0 18Z" fill="currentColor"></path>
+            </svg>
+          </button>
+
+          <!-- ADDED: language switch button -->
+          <button type="button" class="language-button" aria-label="Switch language">EN</button>
+
+          <div class="admin-profile">
+            <span class="avatar">S</span>
+            <div class="profile-text">
+              <strong data-en="Store Admin" data-km="អ្នកគ្រប់គ្រងហាង">Store Admin</strong>
+              <small>admin@topupstore.com</small>
+            </div>
+          </div>
+        </div>
+      </header>
+
+        <main class="admin-main">
+
+          <h1 class="admin-page-title" data-en="Games" data-km="ហ្គេម">Games</h1>
+          <!-- ===== GAMES — One card per game. 'Add game' / 'Edit' open #modal-game. .toggle is a switch (add/remove .on and aria-checked). ===== -->
+          <section class="admin-section" data-section="games">
+            <div class="admin-stack">
+              <div class="toolbar">
+                <p class="toolbar-note" data-en="3 of 3 games visible in the store" data-km="ហ្គេម ៣ ក្នុងចំណោម ៣ កំពុងបង្ហាញក្នុងហាង">3 of 3 games visible in the store</p>
+                <span class="spacer"></span
+                ><button class="primary-button">
+                  <svg
+                    width="16"
+                    height="16"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.8"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                  >
+                    <path d="M12 5v14M5 12h14"></path>
+                  </svg>
+                  <span data-en="Add game" data-km="បន្ថែមហ្គេម">Add game</span>
+                </button>
+              </div>
+              <div class="admin-game-grid">
+                <article class="card admin-game" style="--game: #5b7cff">
+                  <div class="admin-game-top">
+                    <div class="game-logo game-logo-mlbb" style="--game: #5b7cff">
+                      <img alt="Mobile Legends: Bang Bang logo" src="../../asset/mlbb_logo.jpg" />
+                    </div>
+                    <div>
+                      <span class="kicker">MLBB</span>
+                      <h3>Mobile Legends: Bang Bang</h3>
+                      <p>ម៉ូបាល លេជេនដ៍</p>
+                    </div>
+                    <button
+                      type="button"
+                      role="switch"
+                      aria-checked="true"
+                      aria-label="Show MLBB in store"
+                      class="toggle on"
+                    >
+                      <i></i>
+                    </button>
+                  </div>
+                  <dl class="admin-game-meta">
+                    <div>
+                      <dt data-en="Currency" data-km="រូបិយប័ណ្ណ">Currency</dt>
+                      <dd data-en="Diamonds" data-km="ពេជ្រ">Diamonds</dd>
+                    </div>
+                    <div>
+                      <dt data-en="Packages" data-km="កញ្ចប់">Packages</dt>
+                      <dd>8</dd>
+                    </div>
+                    <div>
+                      <dt data-en="Price range" data-km="ចន្លោះតម្លៃ">Price range</dt>
+                      <dd>$1.49–$33.50</dd>
+                    </div>
+                    <div>
+                      <dt data-en="Orders" data-km="ការបញ្ជាទិញ">Orders</dt>
+                      <dd>10</dd>
+                    </div>
+                  </dl>
+                  <div class="admin-game-actions">
+                    <button class="secondary-button">
+                      <svg
+                        width="16"
+                        height="16"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="1.8"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        aria-hidden="true"
+                      >
+                        <path d="M4 20h4L19 9a2.8 2.8 0 0 0-4-4L4 16v4Z"></path>
+                        <path d="m13.5 6.5 4 4"></path>
+                      </svg>
+                      <span data-en="Edit" data-km="កែសម្រួល">Edit</span></button
+                    ><button class="secondary-button">
+                      <svg
+                        width="16"
+                        height="16"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="1.8"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        aria-hidden="true"
+                      >
+                        <path d="M3 12V4a1 1 0 0 1 1-1h8l9 9-9 9-9-9Z"></path>
+                        <circle cx="8" cy="8" r="1.5"></circle>
+                      </svg>
+                      <span data-en="Packages" data-km="កញ្ចប់">Packages</span>
+                    </button>
+                  </div>
+                </article>
+                <article class="card admin-game" style="--game: #9965f4">
+                  <div class="admin-game-top">
+                    <div class="game-logo game-logo-mcgg" style="--game: #9965f4">
+                      <img alt="Magic Chess: Go Go logo" src="../../asset/mcgg_logo.png" />
+                    </div>
+                    <div>
+                      <span class="kicker">MCGG</span>
+                      <h3>Magic Chess: Go Go</h3>
+                      <p>ម៉េជិក ឆេស ហ្គោហ្គោ</p>
+                    </div>
+                    <button
+                      type="button"
+                      role="switch"
+                      aria-checked="true"
+                      aria-label="Show MCGG in store"
+                      class="toggle on"
+                    >
+                      <i></i>
+                    </button>
+                  </div>
+                  <dl class="admin-game-meta">
+                    <div>
+                      <dt data-en="Currency" data-km="រូបិយប័ណ្ណ">Currency</dt>
+                      <dd data-en="Tokens" data-km="ថូខឹន (Tokens)">Tokens</dd>
+                    </div>
+                    <div>
+                      <dt data-en="Packages" data-km="កញ្ចប់">Packages</dt>
+                      <dd>8</dd>
+                    </div>
+                    <div>
+                      <dt data-en="Price range" data-km="ចន្លោះតម្លៃ">Price range</dt>
+                      <dd>$0.99–$54.90</dd>
+                    </div>
+                    <div>
+                      <dt data-en="Orders" data-km="ការបញ្ជាទិញ">Orders</dt>
+                      <dd>4</dd>
+                    </div>
+                  </dl>
+                  <div class="admin-game-actions">
+                    <button class="secondary-button">
+                      <svg
+                        width="16"
+                        height="16"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="1.8"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        aria-hidden="true"
+                      >
+                        <path d="M4 20h4L19 9a2.8 2.8 0 0 0-4-4L4 16v4Z"></path>
+                        <path d="m13.5 6.5 4 4"></path>
+                      </svg>
+                      <span data-en="Edit" data-km="កែសម្រួល">Edit</span></button
+                    ><button class="secondary-button">
+                      <svg
+                        width="16"
+                        height="16"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="1.8"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        aria-hidden="true"
+                      >
+                        <path d="M3 12V4a1 1 0 0 1 1-1h8l9 9-9 9-9-9Z"></path>
+                        <circle cx="8" cy="8" r="1.5"></circle>
+                      </svg>
+                      <span data-en="Packages" data-km="កញ្ចប់">Packages</span>
+                    </button>
+                  </div>
+                </article>
+                <article class="card admin-game" style="--game: #e69a2e">
+                  <div class="admin-game-top">
+                    <div class="game-logo game-logo-pubg" style="--game: #e69a2e">
+                      <img alt="PUBG Mobile logo" src="../../asset/pubg_logo.webp" />
+                    </div>
+                    <div>
+                      <span class="kicker">PUBG</span>
+                      <h3>PUBG Mobile</h3>
+                      <p>ផាប់ជី ម៉ូបាល</p>
+                    </div>
+                    <button
+                      type="button"
+                      role="switch"
+                      aria-checked="true"
+                      aria-label="Show PUBG in store"
+                      class="toggle on"
+                    >
+                      <i></i>
+                    </button>
+                  </div>
+                  <dl class="admin-game-meta">
+                    <div>
+                      <dt data-en="Currency" data-km="រូបិយប័ណ្ណ">Currency</dt>
+                      <dd>UC</dd>
+                    </div>
+                    <div>
+                      <dt data-en="Packages" data-km="កញ្ចប់">Packages</dt>
+                      <dd>6</dd>
+                    </div>
+                    <div>
+                      <dt data-en="Price range" data-km="ចន្លោះតម្លៃ">Price range</dt>
+                      <dd>$0.89–$89.50</dd>
+                    </div>
+                    <div>
+                      <dt data-en="Orders" data-km="ការបញ្ជាទិញ">Orders</dt>
+                      <dd>4</dd>
+                    </div>
+                  </dl>
+                  <div class="admin-game-actions">
+                    <button class="secondary-button">
+                      <svg
+                        width="16"
+                        height="16"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="1.8"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        aria-hidden="true"
+                      >
+                        <path d="M4 20h4L19 9a2.8 2.8 0 0 0-4-4L4 16v4Z"></path>
+                        <path d="m13.5 6.5 4 4"></path>
+                      </svg>
+                      <span data-en="Edit" data-km="កែសម្រួល">Edit</span></button
+                    ><button class="secondary-button">
+                      <svg
+                        width="16"
+                        height="16"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="1.8"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        aria-hidden="true"
+                      >
+                        <path d="M3 12V4a1 1 0 0 1 1-1h8l9 9-9 9-9-9Z"></path>
+                        <circle cx="8" cy="8" r="1.5"></circle>
+                      </svg>
+                      <span data-en="Packages" data-km="កញ្ចប់">Packages</span>
+                    </button>
+                  </div>
+                </article>
+              </div>
+            </div>
+          </section>
+        </main>
+      </div>
+    </div>
+
+    <!-- ============ POPUPS (hidden by default; remove the hidden attribute to show) ============ -->
+
+    <!-- Add / edit game. For editing, change the title to 'Edit MLBB', fill the fields and show the Delete game button. -->
+    <div class="modal-backdrop" id="modal-game" hidden>
+      <div class="modal-card modal-wide" role="dialog" aria-modal="true">
+        <button class="modal-close" aria-label="Close">
+          <svg
+            width="20"
+            height="20"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.8"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <path d="M6 6l12 12M18 6 6 18"></path>
+          </svg>
+        </button>
+        <h2 data-en="Add a game" data-km="បន្ថែមហ្គេម">Add a game</h2>
+        <p class="modal-sub" data-en="Add the game, then set up its packages and prices." data-km="បន្ថែមហ្គេម រួចកំណត់កញ្ចប់ និងតម្លៃរបស់វា។">Add the game, then set up its packages and prices.</p>
+        <form>
+          <div class="logo-row">
+            <div class="game-logo game-logo-preview" style="--game: #6255e7">
+              <span class="game-logo-fallback">NE</span>
+            </div>
+            <div>
+              <label class="secondary-button file-button"
+                ><svg
+                  width="16"
+                  height="16"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.8"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <rect x="3" y="4" width="18" height="16" rx="2"></rect>
+                  <circle cx="9" cy="10" r="2"></circle>
+                  <path d="m3 17 5-5 4 4 3-3 6 6"></path>
+                </svg>
+                <span data-en="Upload logo" data-km="បញ្ចូលរូបសញ្ញា">Upload logo</span><input accept="image/*" type="file" /></label
+              ><small class="muted block" data-en="Square PNG, JPG or WebP, under 600 KB." data-km="រូបភាពការ៉េ PNG, JPG ឬ WebP ក្រោម 600 KB។">Square PNG, JPG or WebP, under 600 KB.</small>
+            </div>
+          </div>
+          <div class="form-grid">
+            <label><span data-en="Short name" data-km="ឈ្មោះកាត់">Short name</span><input placeholder="e.g. FF" data-en-placeholder="e.g. FF" data-km-placeholder="ឧ. FF" maxlength="8" /></label
+            ><label><span data-en="In-game currency" data-km="រូបិយប័ណ្ណក្នុងហ្គេម">In-game currency</span><input placeholder="e.g. Diamonds" data-en-placeholder="e.g. Diamonds" data-km-placeholder="ឧ. Diamonds" /></label
+            ><label class="span-2"><span data-en="Title (English)" data-km="ចំណងជើង (អង់គ្លេស)">Title (English)</span><input placeholder="e.g. Free Fire" data-en-placeholder="e.g. Free Fire" data-km-placeholder="ឧ. Free Fire" /></label
+            ><label class="span-2"
+              ><span data-en="Title (Khmer)" data-km="ចំណងជើង (ខ្មែរ)">Title (Khmer)</span><input placeholder="Shown when the store is in Khmer" data-en-placeholder="Shown when the store is in Khmer" data-km-placeholder="បង្ហាញនៅពេលហាងប្រើភាសាខ្មែរ" /></label
+            ><label
+              ><span data-en="Accent color" data-km="ពណ៌សម្គាល់">Accent color</span>
+              <div class="color-field"><input type="color" value="#6255e7" /><input value="#6255e7" /></div
+            ></label>
+            <div class="check-stack">
+              <label class="check-row"><input type="checkbox" checked="" /><span data-en="Ask players for a Server ID" data-km="សួរអ្នកលេងរក Server ID">Ask players for a Server ID</span></label
+              ><label class="check-row"><input type="checkbox" checked="" /><span data-en="Visible in store" data-km="បង្ហាញក្នុងហាង">Visible in store</span></label>
+            </div>
+          </div>
+          <div class="modal-actions">
+            <span class="spacer"></span><button type="button" class="secondary-button" data-en="Cancel" data-km="បោះបង់">Cancel</button
+            ><button type="submit" class="primary-button" data-en="Add game" data-km="បន្ថែមហ្គេម">Add game</button>
+          </div>
+        </form>
+      </div>
+    </div>
+    <script src="../../shared/page-ui.js"></script>
+    <script src="../../shared/game.js"></script>
+    <script>
+      window.initializePageUI();
+    </script>
+  </body>
+</html>
