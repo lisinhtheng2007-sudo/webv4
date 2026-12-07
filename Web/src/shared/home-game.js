@@ -54,7 +54,7 @@
       }
 
       // ADDED: Fallback route for newly added games
-      return "../game-page/index.html?game=" + encodeURIComponent(code);
+      return "#";
     }
 
     // ADDED: Build one game card using your existing home.css card structure
@@ -68,8 +68,8 @@
         .slice(0, 4);
 
       var logoInner = game.logo && game.logo.inner
-        ? fixLogoPath(game.logo.inner)
-        : '<span class="game-logo-fallback">' + escapeText(fallbackCode) + "</span>";
+      ? fixLogoPath(game.logo.inner)
+      : '<span class="game-logo-fallback">' + escapeText(fallbackCode) + "</span>";
 
       var logoExtraClass = game.logo && game.logo.cls
         ? " " + escapeText(game.logo.cls)
@@ -117,44 +117,6 @@
       var tempContainer = document.createElement("div");
       tempContainer.innerHTML = defaultCardsHTML;
 
-      var presetCards = tempContainer.querySelectorAll(".game-card");
-      var presetMap = {
-        mlbb: presetCards[0],
-        mcgg: presetCards[1],
-        pubg: presetCards[2]
-      };
-
-      ["mlbb", "mcgg", "pubg"].forEach(function (code) {
-        var cardEl = presetMap[code];
-        if (!cardEl) {
-          return;
-        }
-
-        var matchedGame = storedGames.find(function (game) {
-          return game && String(game.short || "").trim().toLowerCase() === code;
-        });
-
-        if (!matchedGame) {
-          return;
-        }
-
-        if (matchedGame.visible === false) {
-          cardEl.remove();
-          return;
-        }
-
-        if (/^#[0-9a-f]{6}$/i.test(matchedGame.color || "")) {
-          cardEl.style.setProperty("--game", matchedGame.color);
-        }
-
-        var titleEl = cardEl.querySelector("h3");
-        if (titleEl) {
-          titleEl.textContent = lang === "km"
-            ? (matchedGame.titleKm || matchedGame.titleEn || matchedGame.short)
-            : (matchedGame.titleEn || matchedGame.titleKm || matchedGame.short);
-        }
-      });
-
       var newGamesHTML = storedGames
         .filter(function (game) {
           return game && game.visible !== false && !isPresetGame(game);
@@ -172,14 +134,6 @@
     }
 
     syncHomeGames();
-
-    // ADDED: Re-render titles when switching language
-    var langButton = document.querySelector(".language-button");
-    if (langButton) {
-      langButton.addEventListener("click", function () {
-        setTimeout(syncHomeGames, 0);
-      });
-    }
 
     // ADDED: Re-render if another tab updates localStorage
     window.addEventListener("storage", function (event) {
